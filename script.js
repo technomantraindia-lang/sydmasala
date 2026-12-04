@@ -190,8 +190,19 @@ document.addEventListener('DOMContentLoaded', () => {
       : CLOUD_API_URL
   );
 
+  function getPackWeightImage(prodNameOrSlug, weightStr) {
+    const key = String(prodNameOrSlug || '').toLowerCase();
+    const wMatch = String(weightStr || '').match(/(100g|250g|500g)/i);
+    const w = wMatch ? wMatch[1].toLowerCase() : null;
+    if (!w) return null;
+    if (key.includes('magic')) return `assets/packging/magic-blend-${w}.jpeg`;
+    if (key.includes('chilli')) return `assets/packging/red-chilli-${w}.jpeg`;
+    if (key.includes('garam')) return `assets/packging/garam-masala-${w}.jpeg`;
+    return null;
+  }
+
   function resolveProductImage(img) {
-    if (!img) return 'assets/magicbland.png';
+    if (!img) return 'assets/packging/magic-blend-250g.jpeg';
     if (img.startsWith('http://') || img.startsWith('https://')) {
       if (img.includes('/storage/products/')) {
         const fname = img.split('/storage/products/')[1];
@@ -216,9 +227,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let cart = JSON.parse(localStorage.getItem('syd_cart_items')) || [
-    { id: 'magic-blend-250g', name: 'Magic Blend', weight: '250g', price: 195, image: 'assets/magicbland.png', qty: 1 },
-    { id: 'red-chilli-250g', name: 'Premium Red Chilli Powder', weight: '250g', price: 185, image: 'assets/chilli.png', qty: 1 },
-    { id: 'garam-masala-100g', name: 'Premium Garam Masala', weight: '100g', price: 210, image: 'assets/garammasala.png', qty: 1 }
+    { id: 'magic-blend-250g', name: 'Magic Blend', weight: '250g', price: 195, image: 'assets/packging/magic-blend-250g.jpeg', qty: 1 },
+    { id: 'red-chilli-250g', name: 'Premium Red Chilli Powder', weight: '250g', price: 185, image: 'assets/packging/red-chilli-250g.jpeg', qty: 1 },
+    { id: 'garam-masala-100g', name: 'Premium Garam Masala', weight: '100g', price: 210, image: 'assets/packging/garam-masala-100g.jpeg', qty: 1 }
   ];
 
   function saveCart() {
@@ -1218,6 +1229,14 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </label>
 
+            <label class="syd-payment-card" id="pay-card-razorpay">
+              <input type="radio" name="payment_method" value="razorpay">
+              <div>
+                <span style="color:#0C2454; font-weight:700;">Razorpay</span>
+                <div style="font-size: 0.7rem; color: #7D736A; margin-top: 2px;">UPI, Cards, NetBanking</div>
+              </div>
+            </label>
+
             <label class="syd-payment-card" id="pay-card-upi">
               <input type="radio" name="payment_method" value="upi">
               <div>
@@ -1325,6 +1344,8 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.innerHTML = `<span>⚡ Place Test Order (No Pay)</span><span>&rarr;</span>`;
           } else if (radio.value === 'cod') {
             submitBtn.innerHTML = `<span>Confirm Cash on Delivery</span><span>&rarr;</span>`;
+          } else if (radio.value === 'razorpay') {
+            submitBtn.innerHTML = `<span>Pay Online via Razorpay</span><span>&rarr;</span>`;
           } else {
             submitBtn.innerHTML = `<span>Pay via UPI / NetBanking</span><span>&rarr;</span>`;
           }
@@ -1432,6 +1453,66 @@ document.addEventListener('DOMContentLoaded', () => {
             }))
           };
 
+          if (paymentMethod === 'razorpay') {
+            if (typeof window.Razorpay === 'undefined') {
+              await new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+                s.onload = resolve;
+                s.onerror = () => reject(new Error('Failed to load Razorpay Checkout SDK.'));
+                document.head.appendChild(s);
+              });
+            }
+
+            const rzpRes = await fetch(`${API_BASE_URL}/payments/razorpay/create-order`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ amount: grandTotal })
+            });
+            const rzpData = await rzpRes.json();
+            if (!rzpRes.ok || !rzpData.success) {
+              throw new Error(rzpData.message || 'Unable to initialize Razorpay payment.');
+            }
+
+            const paymentResult = await new Promise((resolve, reject) => {
+              const rzp = new window.Razorpay({
+                key: rzpData.key_id,
+                amount: rzpData.amount,
+                currency: rzpData.currency || 'INR',
+                name: 'SYD Spices',
+                description: `Order (${cart.length} items)`,
+                order_id: rzpData.order_id,
+                prefill: {
+                  name: nameVal,
+                  email: emailVal,
+                  contact: phoneVal
+                },
+                theme: { color: '#C85A32' },
+                handler: (resp) => resolve(resp),
+                modal: {
+                  ondismiss: () => reject(new Error('Payment window was closed before completion.'))
+                }
+              });
+              rzp.on('payment.failed', (resp) => {
+                reject(new Error(resp?.error?.description || 'Razorpay payment failed.'));
+              });
+              rzp.open();
+            });
+
+            const verifyRes = await fetch(`${API_BASE_URL}/payments/razorpay/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(paymentResult)
+            });
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.verified) {
+              throw new Error(verifyData.message || 'Payment verification failed.');
+            }
+
+            payload.razorpay_payment_id = paymentResult.razorpay_payment_id;
+            payload.razorpay_order_id = paymentResult.razorpay_order_id;
+          }
+
           const response = await fetch(`${API_BASE_URL}/checkout/place-order`, {
             method: 'POST',
             headers: {
@@ -1489,7 +1570,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         } catch (err) {
           console.error('Checkout error:', err);
-          showToast('Could not reach backend order desk. Please check server connection.');
+          showToast(err?.message || 'Could not reach backend order desk. Please check server connection.', 'error');
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = `<span>Retry Placing Order</span><span>&rarr;</span>`;
@@ -1789,6 +1870,15 @@ document.addEventListener('DOMContentLoaded', () => {
               const newPrice = pill.getAttribute('data-price');
               if (priceValEl && newPrice) {
                 priceValEl.textContent = `₹${newPrice}`;
+              }
+              const newWeight = pill.getAttribute('data-weight');
+              const packImg = getPackWeightImage(card.getAttribute('data-name') || card.getAttribute('data-id'), newWeight);
+              if (packImg) {
+                const imgEl = card.querySelector('.spice-card-img');
+                if (imgEl) imgEl.src = packImg;
+                card.setAttribute('data-image', packImg);
+                const qvBtn = card.querySelector('.btn-quickview-icon');
+                if (qvBtn) qvBtn.setAttribute('data-img', packImg);
               }
             };
           });
@@ -2259,8 +2349,8 @@ document.addEventListener('DOMContentLoaded', () => {
         category: 'Blended Spices',
         script: 'Master Secret Blend',
         badge: 'Bestseller',
-        image: 'assets/magicbland.png',
-        images: ['assets/magicbland.png', 'assets/spices.png', 'assets/craft.png'],
+        image: 'assets/packging/magic-blend-250g.jpeg',
+        images: ['assets/packging/magic-blend-250g.jpeg', 'assets/packging/magic-blend-100g.jpeg', 'assets/packging/magic-blend-500g.jpeg'],
         desc: 'Our signature 16-spice balanced aromatic blend, master-crafted in small batches to elevate everyday curries, dals, gravies, and paneer dishes with fragrant, warm sweetness.',
         weights: [
           { weight: '100g', price: 85, strike: 105 },
@@ -2273,8 +2363,8 @@ document.addEventListener('DOMContentLoaded', () => {
         category: 'Grinded Spices',
         script: 'Deep Color & Rich Pungency',
         badge: 'Cold Ground',
-        image: 'assets/chilli.png',
-        images: ['assets/chilli.png', 'assets/step_01_sourced.png'],
+        image: 'assets/packging/red-chilli-250g.jpeg',
+        images: ['assets/packging/red-chilli-250g.jpeg', 'assets/packging/red-chilli-100g.jpeg', 'assets/packging/red-chilli-500g.jpeg'],
         desc: 'Handpicked stemless sun-dried Guntur and Byadgi chillies, cold-pulverized below 40°C. Delivers rich, vibrant vermilion red color and warm, layered piquancy without harsh synthetic additives.',
         weights: [
           { weight: '100g', price: 75, strike: 95 },
@@ -2287,8 +2377,8 @@ document.addEventListener('DOMContentLoaded', () => {
         category: 'Blended Spices',
         script: 'Slow-Roasted Royal Formula',
         badge: 'Rich Aroma',
-        image: 'assets/garammasala.png',
-        images: ['assets/garammasala.png', 'assets/spices.png'],
+        image: 'assets/packging/garam-masala-100g.jpeg',
+        images: ['assets/packging/garam-masala-100g.jpeg', 'assets/packging/garam-masala-250g.jpeg', 'assets/packging/garam-masala-500g.jpeg'],
         desc: 'Royal court formulation featuring high-grade Idukki green cardamom, bold Tellicherry peppercorns, cloves, mace, and royal cinnamon. Roasted in cast iron and coarse-ground for deep fragrance.',
         weights: [
           { weight: '100g', price: 95, strike: 120, active: true },
@@ -2445,6 +2535,10 @@ document.addEventListener('DOMContentLoaded', () => {
               selectedWeight = found;
               renderPackOptions();
               updatePriceDisplay();
+              const packImg = getPackWeightImage(prod.name || prodId, wStr);
+              if (packImg && imgEl) {
+                imgEl.src = packImg;
+              }
             }
           };
         });

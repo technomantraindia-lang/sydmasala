@@ -1565,6 +1565,9 @@ $registerSydApiEndpoints = function () {
             } elseif ($rawMethod === 'cod' || $rawMethod === 'cashondelivery') {
                 $paymentMethod = 'cashondelivery';
                 $paymentTitle = 'Cash on Delivery (COD)';
+            } elseif ($rawMethod === 'razorpay') {
+                $paymentMethod = 'razorpay';
+                $paymentTitle = 'Razorpay (UPI / Card / NetBanking)';
             } elseif ($rawMethod === 'upi' || $rawMethod === 'phonepe') {
                 $paymentMethod = 'phonepe';
                 $paymentTitle = 'UPI Instant Payment (PhonePe/GPay)';
@@ -1663,10 +1666,18 @@ $registerSydApiEndpoints = function () {
             }
 
             // Save Order Payment
+            $paymentAdditional = null;
+            if ($request->filled('razorpay_payment_id')) {
+                $paymentAdditional = json_encode([
+                    'razorpay_payment_id' => $request->input('razorpay_payment_id'),
+                    'razorpay_order_id'   => $request->input('razorpay_order_id'),
+                ]);
+            }
             DB::table('order_payment')->insert([
                 'order_id'     => $orderId,
                 'method'       => $paymentMethod,
                 'method_title' => $paymentTitle,
+                'additional'   => $paymentAdditional,
                 'created_at'   => now(),
                 'updated_at'   => now(),
             ]);
@@ -2039,6 +2050,80 @@ $registerSydApiEndpoints = function () {
                 'customers'      => $customersCount,
             ]
         ]);
+    });
+
+    // 17. Razorpay Payment Gateway Integration
+    Route::post('/payments/razorpay/create-order', function (Request $request) {
+        $amount = (float) $request->input('amount', 0);
+        if ($amount <= 0) {
+            return response()->json(['success' => false, 'message' => 'Invalid order amount.'], 422);
+        }
+
+        $keyId = env('RAZORPAY_KEY_ID', '');
+        $keySecret = env('RAZORPAY_KEY_SECRET', '');
+        if (empty($keyId) || empty($keySecret)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Razorpay API keys are not configured yet. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in backend/.env or Render Environment Variables.',
+            ], 422);
+        }
+
+        try {
+            $api = new \Razorpay\Api\Api($keyId, $keySecret);
+            $rzpOrder = $api->order->create([
+                'receipt'         => 'syd_' . time() . '_' . rand(100, 999),
+                'amount'          => (int) round($amount * 100),
+                'currency'        => 'INR',
+                'payment_capture' => 1,
+            ]);
+
+            return response()->json([
+                'success'  => true,
+                'key_id'   => $keyId,
+                'order_id' => $rzpOrder['id'],
+                'amount'   => $rzpOrder['amount'],
+                'currency' => $rzpOrder['currency'],
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Razorpay order creation failed: ' . $e->getMessage(),
+            ], 500);
+        }
+    });
+
+    Route::post('/payments/razorpay/verify', function (Request $request) {
+        $keyId = env('RAZORPAY_KEY_ID', '');
+        $keySecret = env('RAZORPAY_KEY_SECRET', '');
+        if (empty($keyId) || empty($keySecret)) {
+            return response()->json(['success' => false, 'message' => 'Razorpay keys not configured.'], 422);
+        }
+
+        $orderId = (string) $request->input('razorpay_order_id', '');
+        $paymentId = (string) $request->input('razorpay_payment_id', '');
+        $signature = (string) $request->input('razorpay_signature', '');
+
+        try {
+            $api = new \Razorpay\Api\Api($keyId, $keySecret);
+            $api->utility->verifyPaymentSignature([
+                'razorpay_order_id'   => $orderId,
+                'razorpay_payment_id' => $paymentId,
+                'razorpay_signature'  => $signature,
+            ]);
+
+            return response()->json([
+                'success'    => true,
+                'verified'   => true,
+                'payment_id' => $paymentId,
+                'order_id'   => $orderId,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success'  => false,
+                'verified' => false,
+                'message'  => 'Payment signature verification failed: ' . $e->getMessage(),
+            ], 400);
+        }
     });
 };
 
