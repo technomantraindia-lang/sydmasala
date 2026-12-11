@@ -207,205 +207,166 @@
       </div>
     </section>
 
-    <!-- 2. BRAND INTRODUCTION SECTION -->
-    <section class="syd-brand-intro-section" id="about">
-      <!-- Watermark Botanical Leaves -->
-      <svg class="bg-leaf-top-left" viewBox="0 0 200 200" fill="none" stroke="#A69485" stroke-width="1.2" aria-hidden="true">
-        <path d="M10 10C30 40 80 50 120 40C100 80 60 110 20 120" stroke-linecap="round"/>
-        <path d="M40 30C60 20 85 25 95 35C80 50 60 45 40 30Z"/>
-        <path d="M65 42C90 40 115 50 125 65C105 75 80 65 65 42Z"/>
-        <path d="M30 65C45 55 70 60 75 75C60 85 45 80 30 65Z"/>
-      </svg>
-      <svg class="bg-leaf-bottom-right" viewBox="0 0 200 200" fill="none" stroke="#A69485" stroke-width="1.2" aria-hidden="true">
-        <path d="M190 190C160 150 110 140 70 150C90 110 130 80 170 70" stroke-linecap="round"/>
-        <path d="M150 160C130 170 105 165 95 155C110 140 130 145 150 160Z"/>
-        <path d="M125 148C100 150 75 140 65 125C85 115 110 125 125 148Z"/>
-        <path d="M160 125C145 135 120 130 115 115C130 105 145 110 160 125Z"/>
-      </svg>
-
+    <!-- 2. LIVE SIGNATURE SPICES SHOWCASE (Product-First Storefront) -->
+    <section class="catalog-filter-bar" aria-label="Spice Categories" id="shop-spices">
       <div class="container">
-        <div class="brand-intro-grid">
-          
-          <!-- Content Block -->
-          <div class="brand-intro-content">
-            <div class="section-eyebrow-wrap">
-              <span class="eyebrow-arrow">&rarr;</span>
-              <span class="eyebrow-title">OUR HERITAGE</span>
-              <span class="eyebrow-line-tail"></span>
-            </div>
-
-            <h2 class="brand-intro-heading">
-              THE TASTE OF INDIA,<br>
-              <span class="headline-highlight">THE SYD WAY.</span>
-            </h2>
-
-            <div class="brand-intro-text-block">
-              <p class="brand-intro-lead">
-                At SYD, we believe great food begins with great spices.
-              </p>
-              <p class="brand-intro-body">
-                We bring carefully selected Indian spices to your kitchen, with a focus on authentic flavour, quality and purity.
-              </p>
-            </div>
-
-            <div class="brand-intro-small-line">
-              <div class="small-line-badge">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C45926" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <span class="small-line-text">From Indian kitchens to kitchens around the world.</span>
-            </div>
-
-            <div class="brand-intro-actions">
-              <a href="#products" class="btn-primary-pill">
-                <span>Explore Signature Spices</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
-            </div>
+        <div class="filter-pills-wrap">
+          <div class="filter-pills-list" role="tablist">
+            <button type="button" class="filter-pill-btn active" data-category="all" role="tab" aria-selected="true">All Spices</button>
+            <button type="button" class="filter-pill-btn" data-category="whole" role="tab" aria-selected="false">Whole Spices</button>
+            <button type="button" class="filter-pill-btn" data-category="blends" role="tab" aria-selected="false">Blended Spices</button>
+            <button type="button" class="filter-pill-btn" data-category="grinded" role="tab" aria-selected="false">Grinded Spices</button>
           </div>
-
-          <!-- Right Visual Block -->
-          <div class="brand-intro-visual">
-            <div class="visual-img-card">
-              <img src="assets/about.png" alt="Pure Indian Whole Spices in Rustic Bowls" class="brand-composition-img">
-              <div class="visual-stamp-badge">
-                <span>100% PURE</span>
-                <small>INDIAN ORIGIN</small>
-              </div>
-            </div>
-          </div>
-
+          <span class="catalog-count-badge" id="catalog-count-badge">Pure Single-Origin &amp; Blends</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. “WHY SYD?” SECTION -->
-    <section class="why-syd-section" id="why-syd">
+    <section class="products-catalog-section" id="products-catalog">
       <div class="container">
-        
-        <!-- Section Header -->
-        <div class="section-center-header">
-          <div class="section-eyebrow-wrap center">
-            <span class="eyebrow-arrow">&rarr;</span>
-            <span class="eyebrow-title">THE SYD PROMISE</span>
-            <span class="eyebrow-arrow">&larr;</span>
-          </div>
-          <h2 class="section-main-heading">WHY CHOOSE SYD?</h2>
-          <p class="section-sub-heading">Crafted with unwavering dedication to purity, taste, and tradition.</p>
-        </div>
-
-        <!-- 5 Small Cards Grid -->
-        <div class="why-cards-grid">
-          
-          <!-- Card 1 -->
-          <div class="why-card">
-            <div class="why-card-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C45926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22V10"></path>
-                <path d="M12 14C8 14 6 11 6 8C10 8 12 11 12 14Z"></path>
-                <path d="M12 10C16 10 18 7 18 4C14 4 12 7 12 10Z"></path>
-              </svg>
-            </div>
-            <span class="why-card-num">01</span>
-            <h3 class="why-card-title">PURE INGREDIENTS</h3>
-            <p class="why-card-desc">No unnecessary fillers. Just quality spices.</p>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="why-card">
-            <div class="why-card-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C45926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
-              </svg>
-            </div>
-            <span class="why-card-num">02</span>
-            <h3 class="why-card-title">AUTHENTIC FLAVOUR</h3>
-            <p class="why-card-desc">True Indian taste in every spoonful.</p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="why-card">
-            <div class="why-card-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C45926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </div>
-            <span class="why-card-num">03</span>
-            <h3 class="why-card-title">CAREFULLY SELECTED</h3>
-            <p class="why-card-desc">Quality-focused sourcing from trusted origins.</p>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="why-card">
-            <div class="why-card-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C45926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <span class="why-card-num">04</span>
-            <h3 class="why-card-title">HYGIENICALLY PACKED</h3>
-            <p class="why-card-desc">Packed with care to preserve freshness and flavour.</p>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="why-card">
-            <div class="why-card-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C45926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-                <path d="M7 2v20"></path>
-                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-              </svg>
-            </div>
-            <span class="why-card-num">05</span>
-            <h3 class="why-card-title">MADE FOR EVERY KITCHEN</h3>
-            <p class="why-card-desc">Everyday spices, made simple.</p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 4. PRODUCTS SECTION -->
-    <section class="collection-section" id="products">
-      <div class="container">
-
-        <!-- Top Header Grid -->
-        <div class="collection-header-grid">
-          
+        <div class="collection-header-grid" style="margin-bottom: 32px;">
           <div class="collection-header-left">
             <div class="section-eyebrow-wrap">
               <span class="eyebrow-arrow">&rarr;</span>
-              <span class="eyebrow-title">OUR 3 SPICE CATEGORIES</span>
+              <span class="eyebrow-title">DIRECT FROM INDIA MANDI</span>
               <span class="eyebrow-line-tail"></span>
             </div>
-
-            <h2 class="collection-main-headline">
-              OUR SPICE CATEGORIES
-            </h2>
-
-            <p class="collection-lead-desc">
-              From everyday cooking to festive feasts, explore our 3 categories of pure Indian spices: single-origin whole seeds, artisan secret blends, and cold-pulverized powders.
-            </p>
+            <h2 class="collection-main-headline">SHOP OUR SIGNATURE SPICES</h2>
           </div>
-
           <div class="collection-header-right">
-            <div class="hand-script-stamp">
-              <span class="script-line-1">Real Spices</span>
-              <span class="script-line-2">Real Flavour</span>
-            </div>
+            <a href="products.html" class="btn-product-shop">
+              <span>View Full Catalog</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
           </div>
-
         </div>
 
-        <!-- 3 Categories Cards Grid (Whole Spices, Blended Spices, Grinded Spices) -->
+        <div class="products-catalog-grid">
+          <!-- PRODUCT 1: MAGIC BLEND -->
+          <article class="spice-card" data-category="blends" data-name="Magic Blend" data-weight="250g" data-price="195" data-image="assets/packging/magic-blend-250g.jpeg" data-id="magic-blend-250g">
+            <div class="spice-card-visual">
+              <span class="spice-badge highlight">Bestseller</span>
+              <button type="button" class="btn-quickview-icon" aria-label="Quick View Magic Blend"
+                data-title="Magic Blend"
+                data-desc="Our signature 16-spice balanced aromatic blend, master-crafted in small batches to elevate everyday curries, dals, gravies, and paneer dishes."
+                data-img="assets/packging/magic-blend-250g.jpeg"
+                data-notes="Warm Aromatic &bull; 16 Whole Spices &bull; Kitchen King Secret"
+                data-price="195"
+                data-weight="250g">🔍</button>
+              <a href="product-details.html?id=magic-blend" class="spice-img-link" aria-label="View Magic Blend details">
+                <img src="assets/packging/magic-blend-250g.jpeg" alt="SYD Magic Blend Pouch" class="spice-card-img" loading="lazy">
+              </a>
+            </div>
+            <div class="spice-card-body">
+              <div class="spice-meta-top">
+                <span class="spice-category-tag">Blended Spices</span>
+                <span class="spice-weight-tag">250g</span>
+              </div>
+              <h2 class="spice-card-title"><a href="product-details.html?id=magic-blend">Magic Blend</a></h2>
+              <div class="spice-card-script">Master Secret Blend</div>
+              <div class="spice-card-weights">
+                <button type="button" class="weight-pill" data-weight="100g" data-price="95">100g</button>
+                <button type="button" class="weight-pill active" data-weight="250g" data-price="195">250g</button>
+                <button type="button" class="weight-pill" data-weight="500g" data-price="360">500g</button>
+              </div>
+              <div class="spice-card-footer">
+                <div class="spice-price-row">
+                  <span class="spice-price-val">₹195</span>
+                  <span class="spice-price-original">₹244</span>
+                </div>
+                <button type="button" class="btn-add-bag-minimal" aria-label="Add Magic Blend to Bag"><span>Add</span><span>+</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 2: RED CHILLI POWDER -->
+          <article class="spice-card" data-category="grinded" data-name="Red Chilli Powder" data-weight="250g" data-price="185" data-image="assets/packging/red-chilli-250g.jpeg" data-id="red-chilli-250g">
+            <div class="spice-card-visual">
+              <span class="spice-badge">Cold Ground</span>
+              <button type="button" class="btn-quickview-icon" aria-label="Quick View Red Chilli Powder"
+                data-title="Red Chilli Powder"
+                data-desc="Handpicked stemless sun-dried Guntur and Byadgi chillies, cold-pulverized below 40°C for vibrant natural color and rich piquancy."
+                data-img="assets/packging/red-chilli-250g.jpeg"
+                data-notes="Deep Crimson Hue &bull; High Capsaicin Oil &bull; Stemless Selection"
+                data-price="185"
+                data-weight="250g">🔍</button>
+              <a href="product-details.html?id=red-chilli" class="spice-img-link" aria-label="View Red Chilli Powder details">
+                <img src="assets/packging/red-chilli-250g.jpeg" alt="SYD Red Chilli Powder Pouch" class="spice-card-img" loading="lazy">
+              </a>
+            </div>
+            <div class="spice-card-body">
+              <div class="spice-meta-top">
+                <span class="spice-category-tag">Grinded Spices</span>
+                <span class="spice-weight-tag">250g</span>
+              </div>
+              <h2 class="spice-card-title"><a href="product-details.html?id=red-chilli">Red Chilli Powder</a></h2>
+              <div class="spice-card-script">Deep Color &amp; Rich Pungency</div>
+              <div class="spice-card-weights">
+                <button type="button" class="weight-pill" data-weight="100g" data-price="93">100g</button>
+                <button type="button" class="weight-pill active" data-weight="250g" data-price="185">250g</button>
+                <button type="button" class="weight-pill" data-weight="500g" data-price="342">500g</button>
+              </div>
+              <div class="spice-card-footer">
+                <div class="spice-price-row">
+                  <span class="spice-price-val">₹185</span>
+                  <span class="spice-price-original">₹231</span>
+                </div>
+                <button type="button" class="btn-add-bag-minimal" aria-label="Add Red Chilli Powder to Bag"><span>Add</span><span>+</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 3: ROYAL GARAM MASALA -->
+          <article class="spice-card" data-category="blends" data-name="Royal Garam Masala" data-weight="100g" data-price="210" data-image="assets/packging/garam-masala-100g.jpeg" data-id="garam-masala-100g">
+            <div class="spice-card-visual">
+              <span class="spice-badge highlight">Rich Aroma</span>
+              <button type="button" class="btn-quickview-icon" aria-label="Quick View Royal Garam Masala"
+                data-title="Royal Garam Masala"
+                data-desc="Royal court formulation featuring Idukki green cardamom, Tellicherry peppercorns, cloves, mace, and Ceylon cinnamon."
+                data-img="assets/packging/garam-masala-100g.jpeg"
+                data-notes="No Coriander Filler &bull; Real Ceylon Cinnamon &bull; 4.2% Volatile Oils"
+                data-price="210"
+                data-weight="100g">🔍</button>
+              <a href="product-details.html?id=garam-masala" class="spice-img-link" aria-label="View Royal Garam Masala details">
+                <img src="assets/packging/garam-masala-100g.jpeg" alt="SYD Garam Masala Pouch" class="spice-card-img" loading="lazy">
+              </a>
+            </div>
+            <div class="spice-card-body">
+              <div class="spice-meta-top">
+                <span class="spice-category-tag">Blended Spices</span>
+                <span class="spice-weight-tag">100g</span>
+              </div>
+              <h2 class="spice-card-title"><a href="product-details.html?id=garam-masala">Royal Garam Masala</a></h2>
+              <div class="spice-card-script">Slow-Roasted Royal Formula</div>
+              <div class="spice-card-weights">
+                <button type="button" class="weight-pill active" data-weight="100g" data-price="105">100g</button>
+                <button type="button" class="weight-pill" data-weight="250g" data-price="210">250g</button>
+                <button type="button" class="weight-pill" data-weight="500g" data-price="389">500g</button>
+              </div>
+              <div class="spice-card-footer">
+                <div class="spice-price-row">
+                  <span class="spice-price-val">₹210</span>
+                  <span class="spice-price-original">₹263</span>
+                </div>
+                <button type="button" class="btn-add-bag-minimal" aria-label="Add Royal Garam Masala to Bag"><span>Add</span><span>+</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="products-explore-action-wrap" style="margin-top: 40px;">
+          <a href="products.html" class="btn-explore-all">
+            <span>EXPLORE ALL SPICES</span>
+            <span class="btn-arrow-large">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SHOP BY CATEGORY (Visual Trio) -->
+    <section class="collection-section" id="products" style="padding-top: 40px; padding-bottom: 40px;">
+      <div class="container">
         <div class="products-triplet-grid">
-          
-          <!-- Category 1: Whole Spices -->
           <div class="product-showcase-card">
             <div class="product-arch-visual">
               <a href="products.html?category=whole" aria-label="Explore Whole Spices">
@@ -413,23 +374,12 @@
               </a>
             </div>
             <div class="product-details-wrap">
-              <h3 class="product-card-title">
-                <a href="products.html?category=whole">Whole Spices</a>
-              </h3>
-              <p class="product-card-desc">
-                Handpicked single-origin whole seeds from India APMC mandis. Unpolished and rich in natural volatile oils.
-              </p>
-              <div class="product-card-script">
-                Bold Grain. Crisp Crackle.
-              </div>
-              <a href="products.html?category=whole" class="btn-product-shop">
-                <span>Explore Whole Spices</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
+              <h3 class="product-card-title"><a href="products.html?category=whole">Whole Spices</a></h3>
+              <div class="product-card-script">Bold Grain. Crisp Crackle.</div>
+              <a href="products.html?category=whole" class="btn-product-shop"><span>Shop Whole</span><span class="btn-arrow">&rarr;</span></a>
             </div>
           </div>
 
-          <!-- Category 2: Blended Spices -->
           <div class="product-showcase-card">
             <div class="product-arch-visual">
               <a href="products.html?category=blends" aria-label="Explore Blended Spices">
@@ -437,23 +387,12 @@
               </a>
             </div>
             <div class="product-details-wrap">
-              <h3 class="product-card-title">
-                <a href="products.html?category=blends">Blended Spices</a>
-              </h3>
-              <p class="product-card-desc">
-                Royal court secret formulas and cast-iron roasted masalas crafted in small batches for authentic home curries.
-              </p>
-              <div class="product-card-script">
-                One Blend. Endless Possibilities.
-              </div>
-              <a href="products.html?category=blends" class="btn-product-shop">
-                <span>Explore Blended Spices</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
+              <h3 class="product-card-title"><a href="products.html?category=blends">Blended Spices</a></h3>
+              <div class="product-card-script">One Blend. Endless Flavour.</div>
+              <a href="products.html?category=blends" class="btn-product-shop"><span>Shop Blends</span><span class="btn-arrow">&rarr;</span></a>
             </div>
           </div>
 
-          <!-- Category 3: Grinded Spices -->
           <div class="product-showcase-card">
             <div class="product-arch-visual">
               <a href="products.html?category=grinded" aria-label="Explore Grinded Spices">
@@ -461,194 +400,35 @@
               </a>
             </div>
             <div class="product-details-wrap">
-              <h3 class="product-card-title">
-                <a href="products.html?category=grinded">Grinded Spices</a>
-              </h3>
-              <p class="product-card-desc">
-                Stemless sun-dried chillies and golden roots cold-pulverized below 40°C to lock in vivid color and aroma.
-              </p>
-              <div class="product-card-script">
-                Cold Ground. Rich Aroma.
-              </div>
-              <a href="products.html?category=grinded" class="btn-product-shop">
-                <span>Explore Grinded Spices</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
+              <h3 class="product-card-title"><a href="products.html?category=grinded">Grinded Spices</a></h3>
+              <div class="product-card-script">Cold Ground. Rich Aroma.</div>
+              <a href="products.html?category=grinded" class="btn-product-shop"><span>Shop Powders</span><span class="btn-arrow">&rarr;</span></a>
             </div>
           </div>
-
         </div>
-
-        <!-- Button Below Categories -->
-        <div class="products-explore-action-wrap">
-          <a href="products.html" class="btn-explore-all">
-            <span>EXPLORE ALL SPICES</span>
-            <span class="btn-arrow-large">&rarr;</span>
-          </a>
-        </div>
-
       </div>
     </section>
 
-    <!-- 5. QUALITY SECTION (Crisp & Concise) -->
-    <section class="quality-section" id="quality">
-      <!-- Background texture -->
-      <div class="quality-bg-overlay"></div>
-      
-      <div class="container quality-container">
-        <div class="quality-header-wrap">
-          <div class="section-eyebrow-wrap dark-mode">
-            <span class="eyebrow-arrow">&rarr;</span>
-            <span class="eyebrow-title">OUR STANDARD</span>
-            <span class="eyebrow-line-tail"></span>
-          </div>
-
-          <h2 class="quality-main-heading">
-            QUALITY YOU CAN TASTE.
-          </h2>
-
-          <p class="quality-lead-text">
-            From selecting the right ingredients to the final pack, we focus on maintaining the quality, aroma and authentic character of every spice.
-          </p>
-        </div>
-
-        <!-- 3 Highlight Quality Points -->
-        <div class="quality-points-grid">
-          
-          <div class="quality-point-card">
-            <div class="point-badge-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <div class="point-text-block">
-              <span class="point-step-tag">01 · CAREFUL SOURCING</span>
-              <h3 class="point-title">SELECTED WITH CARE</h3>
-            </div>
-          </div>
-
-          <div class="quality-point-card">
-            <div class="point-badge-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-              </svg>
-            </div>
-            <div class="point-text-block">
-              <span class="point-step-tag">02 · SEALED PURITY</span>
-              <h3 class="point-title">PACKED FOR FRESHNESS</h3>
-            </div>
-          </div>
-
-          <div class="quality-point-card">
-            <div class="point-badge-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <div class="point-text-block">
-              <span class="point-step-tag">03 · UNCOMPROMISED TASTE</span>
-              <h3 class="point-title">MADE FOR AUTHENTIC TASTE</h3>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 6. GLOBAL SECTION -->
-    <section class="global-section" id="global">
+    <!-- 4. COMPACT TRUST & PURITY STRIP -->
+    <section style="background: #2B231D; color: #F7F3EB; padding: 28px 0;">
       <div class="container">
-        <div class="global-card-wrapper">
-          <div class="global-card-content">
-            
-            <div class="section-eyebrow-wrap center">
-              <span class="eyebrow-arrow">&rarr;</span>
-              <span class="eyebrow-title">GLOBAL VISION</span>
-              <span class="eyebrow-arrow">&larr;</span>
-            </div>
-
-            <h2 class="global-main-heading">
-              FROM INDIA. FOR THE WORLD.
-            </h2>
-
-            <p class="global-body-text">
-              Born in India, inspired by its rich spice culture, SYD aims to bring authentic Indian flavours to kitchens around the world.
-            </p>
-
-            <div class="global-action-wrap">
-              <a href="mailto:info@sydspices.com?subject=Partner%20With%20SYD%20Spices" class="btn-partner-syd">
-                <span>PARTNER WITH SYD</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
-            </div>
-
-            <div class="global-trust-pills">
-              <span class="g-pill">🌏 Worldwide Distribution</span>
-              <span class="g-pill">📜 Export Grade Packaging</span>
-              <span class="g-pill">✨ Uncompromised Authenticity</span>
-            </div>
-
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:#F2B880;">🌿 100% Pure &amp; Natural</strong>
+            <span style="font-size:0.8rem; opacity:0.85;">Zero artificial colors or fillers</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. RECIPE / FOOD VISUAL SECTION -->
-    <section class="food-visual-section" id="recipes">
-      <div class="container">
-        <div class="food-visual-grid">
-          
-          <!-- Left Text Content -->
-          <div class="food-visual-content">
-            <div class="section-eyebrow-wrap">
-              <span class="eyebrow-arrow">&rarr;</span>
-              <span class="eyebrow-title">CULINARY DELIGHT</span>
-              <span class="eyebrow-line-tail"></span>
-            </div>
-
-            <h2 class="food-visual-heading">
-              A LITTLE SPICE.<br>
-              <span class="headline-highlight">A LOT OF FLAVOUR.</span>
-            </h2>
-
-            <p class="food-visual-body">
-              From everyday meals to special occasions, SYD spices make every dish more flavourful.
-            </p>
-
-            <div class="food-inspiration-perks">
-              <div class="perk-item">
-                <span class="perk-bullet">✦</span>
-                <span>Enriches slow-cooked curries, rich gravies & everyday dal</span>
-              </div>
-              <div class="perk-item">
-                <span class="perk-bullet">✦</span>
-                <span>Locks in natural spice oils that unlock intoxicating aroma</span>
-              </div>
-            </div>
-
-            <div class="food-action-wrap">
-              <a href="#products" class="btn-get-inspired">
-                <span>GET INSPIRED</span>
-                <span class="btn-arrow">&rarr;</span>
-              </a>
-            </div>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:#F2B880;">❄️ Cold-Ground (&lt;40°C)</strong>
+            <span style="font-size:0.8rem; opacity:0.85;">Locks in natural essential oils</span>
           </div>
-
-          <!-- Right Attractive Food Visual -->
-          <div class="food-visual-showcase">
-            <div class="food-image-frame">
-              <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1200&q=85&auto=format&fit=crop" 
-                   onerror="this.src='assets/hero_spices.jpg'" 
-                   alt="Exquisite aromatic Indian curry with authentic spices and fresh herbs" 
-                   class="food-main-img">
-              <div class="food-image-badge">
-                <span class="badge-tag">AUTHENTIC FLAVOUR</span>
-                <span class="badge-title">SYD Kitchen Creations</span>
-              </div>
-            </div>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:#F2B880;">📍 Direct Mandi Sourcing</strong>
+            <span style="font-size:0.8rem; opacity:0.85;">Fresh lots from Gujarat Spice Hub</span>
           </div>
-
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:#F2B880;">🛡️ FSSAI Certified</strong>
+            <span style="font-size:0.8rem; opacity:0.85;">Hygienically packed &amp; lab tested</span>
+          </div>
         </div>
       </div>
     </section>
@@ -790,6 +570,37 @@
       </div>
     </div>
   </footer>
+
+  <!-- QUICK VIEW MODAL POPUP -->
+  <div class="quickview-backdrop" id="quickview-backdrop"></div>
+  <div class="quickview-modal" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <button type="button" class="quickview-close-btn" id="quickview-close" aria-label="Close dialog">&times;</button>
+    <div class="quickview-inner">
+      <div class="quickview-visual">
+        <img src="assets/packging/magic-blend-250g.jpeg" alt="Spice View" id="qv-img" class="quickview-img">
+      </div>
+      <div class="quickview-details">
+        <span class="spice-category-tag">SYD Single-Origin Reserve</span>
+        <h3 id="qv-title" class="quickview-title">Magic Blend</h3>
+        <p id="qv-desc" class="quickview-desc">Our signature 16-spice balanced aromatic blend, master-crafted in small batches.</p>
+        <div class="quickview-perks-box">
+          <div class="quickview-perk-row"><span>✨</span><strong id="qv-notes">Warm Aromatic &bull; 16 Whole Spices</strong></div>
+          <div class="quickview-perk-row"><span>🌿</span><span>Single-origin seeds sourced from India APMC mandi</span></div>
+          <div class="quickview-perk-row"><span>❄️</span><span>Cold-pulverized below 40°C to preserve essential oils</span></div>
+        </div>
+        <div class="spice-price-row" style="margin-top: 0; padding-top: 0; border: none;">
+          <span class="spice-price-val" id="qv-price">₹195</span>
+          <span class="spice-discount-badge">Includes All Taxes</span>
+        </div>
+        <div style="margin-top: 20px;">
+          <button type="button" class="btn-add-bag" id="qv-add-btn" style="width: 100%; height: 48px; font-size: 0.95rem;">
+            <span>Add to Shopping Bag</span>
+            <span>+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Slideout Shopping Bag Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
