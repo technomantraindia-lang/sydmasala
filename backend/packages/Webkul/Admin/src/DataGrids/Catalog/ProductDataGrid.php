@@ -139,7 +139,10 @@ class ProductDataGrid extends DataGrid
                     return url($img);
                 }
                 if (str_starts_with($img, 'assets/')) {
-                    return url($img);
+                    if (file_exists(public_path($img))) {
+                        return url($img);
+                    }
+                    return 'https://technomantraindia-lang.github.io/sydmasala/' . $img;
                 }
                 if (str_starts_with($img, 'storage/')) {
                     return url($img);
