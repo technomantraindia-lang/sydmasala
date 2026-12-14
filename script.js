@@ -1152,20 +1152,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <form id="syd-checkout-form" class="syd-checkout-grid">
         <!-- Left: Shipping & Payment Details -->
         <div class="syd-checkout-form-col">
-          <!-- Test Mode Banner & 1-Click Auto-Fill -->
-          <div style="background: #eef7ee; border: 1.5px solid #2D5A27; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="font-size: 1.25rem;">⚡</span>
-              <div>
-                <strong style="color: #2D5A27; font-size: 0.84rem; display: block;">Instant Test Mode (No Payment Needed)</strong>
-                <span style="font-size: 0.74rem; color: #4A3E36;">Add orders directly to Bagisto backend without real payment.</span>
-              </div>
-            </div>
-            <button type="button" id="btn-autofill-test" style="background: #2D5A27; color: #ffffff; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">
-              ⚡ Fill Test Data
-            </button>
-          </div>
-
           <div class="syd-checkout-section-title">
             <span>📍 1. Delivery & Contact Details</span>
           </div>
@@ -1209,15 +1195,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <!-- Payment Options -->
           <div class="syd-checkout-section-title" style="margin-top: 20px;">
-            <span>💳 2. Payment Method (Test Mode Ready)</span>
+            <span>💳 2. Payment Method</span>
           </div>
 
-          <div class="syd-payment-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
-            <label class="syd-payment-card active" id="pay-card-test">
-              <input type="radio" name="payment_method" value="test_order" checked>
+          <div class="syd-payment-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
+            <label class="syd-payment-card active" id="pay-card-razorpay">
+              <input type="radio" name="payment_method" value="razorpay" checked>
               <div>
-                <span style="color:#2D5A27; font-weight:700;">⚡ Test Order (Free)</span>
-                <div style="font-size: 0.7rem; color: #7D736A; margin-top: 2px;">Direct simulated order</div>
+                <span style="color:#0C2454; font-weight:700;">Razorpay</span>
+                <div style="font-size: 0.7rem; color: #7D736A; margin-top: 2px;">UPI, Cards, NetBanking</div>
               </div>
             </label>
 
@@ -1226,22 +1212,6 @@ document.addEventListener('DOMContentLoaded', () => {
               <div>
                 <span>Cash on Delivery</span>
                 <div style="font-size: 0.7rem; color: #7D736A; margin-top: 2px;">Pay upon delivery</div>
-              </div>
-            </label>
-
-            <label class="syd-payment-card" id="pay-card-razorpay">
-              <input type="radio" name="payment_method" value="razorpay">
-              <div>
-                <span style="color:#0C2454; font-weight:700;">Razorpay</span>
-                <div style="font-size: 0.7rem; color: #7D736A; margin-top: 2px;">UPI, Cards, NetBanking</div>
-              </div>
-            </label>
-
-            <label class="syd-payment-card" id="pay-card-upi">
-              <input type="radio" name="payment_method" value="upi">
-              <div>
-                <span>UPI / NetBanking</span>
-                <div style="font-size: 0.7rem; color: #7D736A; margin-top: 2px;">GPay, PhonePe (Mock)</div>
               </div>
             </label>
           </div>
@@ -1288,7 +1258,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <button type="submit" class="btn-confirm-order" id="btn-place-order-submit">
-              <span>⚡ Place Test Order (No Pay)</span>
+              <span>Pay Online via Razorpay</span>
               <span>&rarr;</span>
             </button>
 
@@ -1405,7 +1375,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let addressVal = document.getElementById('checkout-address').value.trim();
         let cityVal = document.getElementById('checkout-city').value.trim();
         let pincodeVal = document.getElementById('checkout-pincode').value.trim();
-        const paymentMethod = modalBody.querySelector('input[name="payment_method"]:checked')?.value || 'test_order';
+        const paymentMethod = modalBody.querySelector('input[name="payment_method"]:checked')?.value || 'razorpay';
 
         // Friendly defaults for fast testing
         if (!nameVal) nameVal = 'Test Customer (Vivek)';
@@ -1791,23 +1761,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    document.querySelectorAll('.drawer-footer').forEach(footer => {
-      if (!footer.querySelector('.btn-quick-test-order')) {
-        const testBtn = document.createElement('button');
-        testBtn.type = 'button';
-        testBtn.className = 'btn-quick-test-order';
-        testBtn.innerHTML = '<span>⚡ 1-Click Test Order (No Payment)</span>';
-        testBtn.style.cssText = 'width: 100%; margin-top: 8px; padding: 10px 14px; background: #EEF7EE; color: #2D5A27; border: 1.5px dashed #2D5A27; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s;';
-        testBtn.onmouseenter = () => { testBtn.style.background = '#e1f2e1'; };
-        testBtn.onmouseleave = () => { testBtn.style.background = '#EEF7EE'; };
-        testBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          submitQuickTestOrder();
-        });
-        footer.appendChild(testBtn);
-      }
-    });
   }
 
   initCheckoutButtons();
