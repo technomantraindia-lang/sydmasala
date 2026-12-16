@@ -1090,8 +1090,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="syd-checkout-header-left">
               <img src="assets/main logo .png" alt="SYD Spices Logo">
               <div>
-                <h2 class="syd-checkout-title" id="checkout-modal-title">Direct Kitchen Checkout</h2>
-                <div class="syd-checkout-subtitle">100% Pure • Gujarat Sourced • Dispatched Fresh</div>
+                <h2 class="syd-checkout-title" id="checkout-modal-title">Checkout</h2>
+                <div class="syd-checkout-subtitle">100% Pure Indian Spices &bull; Free Delivery</div>
               </div>
             </div>
             <button type="button" class="syd-checkout-close-btn" id="syd-checkout-close" aria-label="Close Checkout">&times;</button>
@@ -1147,56 +1147,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedEmail = loggedCustomer?.email || localStorage.getItem('syd_customer_email') || '';
     const savedPhone = loggedCustomer?.phone || localStorage.getItem('syd_customer_phone') || '';
     const savedAddress = loggedCustomer?.address || localStorage.getItem('syd_customer_address') || '';
-    const savedPincode = loggedCustomer?.pincode || localStorage.getItem('syd_customer_pincode') || '384170';
+    const savedCity = loggedCustomer?.city || localStorage.getItem('syd_customer_city') || '';
+    const savedPincode = loggedCustomer?.pincode || localStorage.getItem('syd_customer_pincode') || '';
 
     modalBody.innerHTML = `
       <form id="syd-checkout-form" class="syd-checkout-grid">
         <!-- Left: Shipping & Payment Details -->
         <div class="syd-checkout-form-col">
           <div class="syd-checkout-section-title">
-            <span>📍 1. Delivery & Contact Details</span>
+            <span>1. Delivery Details</span>
           </div>
 
           <div class="syd-form-group">
             <label class="syd-form-label">Full Name <span class="req">*</span></label>
-            <input type="text" id="checkout-name" class="syd-form-input" placeholder="e.g. Aarav Patel" value="${savedName || 'Test Customer (Vivek)'}" required>
+            <input type="text" id="checkout-name" class="syd-form-input" placeholder="Enter your full name" value="${savedName}" required>
           </div>
 
           <div class="syd-form-row">
             <div class="syd-form-group">
               <label class="syd-form-label">Email Address <span class="req">*</span></label>
-              <input type="email" id="checkout-email" class="syd-form-input" placeholder="test.buyer@sydspices.com" value="${savedEmail || 'test.buyer@sydspices.com'}" required>
+              <input type="email" id="checkout-email" class="syd-form-input" placeholder="you@example.com" value="${savedEmail}" required>
             </div>
             <div class="syd-form-group">
               <label class="syd-form-label">Phone / WhatsApp <span class="req">*</span></label>
-              <input type="tel" id="checkout-phone" class="syd-form-input" placeholder="+91 98765 43210" value="${savedPhone || '+91 98765 43210'}" required>
+              <input type="tel" id="checkout-phone" class="syd-form-input" placeholder="+91 98765 43210" value="${savedPhone}" required>
             </div>
           </div>
 
           <div class="syd-form-group">
             <label class="syd-form-label">Delivery Street Address <span class="req">*</span></label>
-            <input type="text" id="checkout-address" class="syd-form-input" placeholder="House/Flat No., Apartment, Street name" value="${savedAddress || 'Gala No. 12, Spice Park Mandi Road'}" required>
+            <input type="text" id="checkout-address" class="syd-form-input" placeholder="House / Flat No., Building, Street" value="${savedAddress}" required>
           </div>
 
           <div class="syd-form-row">
             <div class="syd-form-group">
-              <label class="syd-form-label">City & State <span class="req">*</span></label>
-              <input type="text" id="checkout-city" class="syd-form-input" placeholder="City, State" value="Ahmedabad, Gujarat" required>
+              <label class="syd-form-label">City &amp; State <span class="req">*</span></label>
+              <input type="text" id="checkout-city" class="syd-form-input" placeholder="e.g. Ahmedabad, Gujarat" value="${savedCity}" required>
             </div>
 
             <div class="syd-form-group">
               <label class="syd-form-label">Postal Pincode <span class="req">*</span></label>
               <div class="syd-pincode-wrap">
-                <input type="text" id="checkout-pincode" class="syd-form-input" placeholder="6-digit PIN" maxlength="6" value="${savedPincode || '384170'}" required>
-                <button type="button" class="btn-check-pin" id="btn-verify-pincode">Verify</button>
+                <input type="text" id="checkout-pincode" class="syd-form-input" placeholder="6-digit PIN" maxlength="6" value="${savedPincode}" required>
+                <button type="button" class="btn-check-pin" id="btn-verify-pincode">Check</button>
               </div>
-              <div class="syd-pincode-status serviceable" id="pincode-status-text" style="display:block;">✓ Serviceable: Fresh dispatch from Gujarat Hub</div>
+              <div class="syd-pincode-status" id="pincode-status-text" style="display:none;"></div>
             </div>
           </div>
 
           <!-- Payment Options -->
           <div class="syd-checkout-section-title" style="margin-top: 20px;">
-            <span>💳 2. Payment Method</span>
+            <span>2. Payment Method</span>
           </div>
 
           <div class="syd-payment-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
@@ -1222,7 +1223,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="syd-checkout-summary-col">
           <div class="syd-order-summary-box">
             <div class="syd-checkout-section-title" style="margin-bottom: 12px;">
-              <span>📦 Order Review (${cart.length} items)</span>
+              <span>Order Summary (${cart.length})</span>
             </div>
 
             <div class="syd-order-items-mini">
@@ -1239,22 +1240,17 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div class="syd-summary-line">
-              <span>Items Subtotal</span>
+              <span>Subtotal</span>
               <span>₹${subtotal.toFixed(2)}</span>
             </div>
 
             <div class="syd-summary-line">
-              <span>Gujarat Mandi Dispatch</span>
+              <span>Shipping</span>
               <span style="color: #2D5A27; font-weight: 700;">FREE</span>
             </div>
 
-            <div class="syd-summary-line">
-              <span>NABL Purity Certification</span>
-              <span style="color: #2D5A27; font-weight: 700;">Included</span>
-            </div>
-
             <div class="syd-summary-line total">
-              <span>Total Payable</span>
+              <span>Total</span>
               <span>₹${grandTotal.toFixed(2)}</span>
             </div>
 
@@ -1264,9 +1260,9 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
 
             <div class="syd-trust-dock">
-              <span>🔒 Direct Bagisto API</span>
+              <span>🔒 100% Secure Payment</span>
               <span>•</span>
-              <span>🌿 Live Backend Sync</span>
+              <span>SSL Encrypted</span>
             </div>
           </div>
         </div>
