@@ -42,6 +42,15 @@
 
                         <button
                             type="button"
+                            @click="deleteProduct"
+                            :disabled="isLoading"
+                            class="px-4 py-2 text-sm font-bold rounded border border-red-300 text-red-600 hover:bg-red-50 transition-all disabled:opacity-60"
+                        >
+                            Delete Product
+                        </button>
+
+                        <button
+                            type="button"
                             @click="save"
                             :disabled="isLoading || isUploading"
                             class="primary-button bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2 text-sm rounded shadow transition-all flex items-center gap-2 disabled:opacity-60"
@@ -265,7 +274,7 @@
                                     @click="setPrimaryImage(idx)"
                                     :title="idx === 0 ? 'Primary Cover Photo' : 'Click to set as Main Cover Photo'"
                                 >
-                                    <img :src="imgSrc.startsWith('http') ? imgSrc : (imgSrc.startsWith('assets/products/syd_') ? '/storage/products/' + imgSrc.replace('assets/products/', '') : (imgSrc.startsWith('assets/') && window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost' ? 'https://technomantraindia-lang.github.io/sydmasala/' + imgSrc : (imgSrc.startsWith('/') ? imgSrc : '/' + imgSrc)))" class="h-20 w-full rounded object-contain bg-gray-50 dark:bg-gray-800" alt="Product photo">
+                                    <img :src="resolveImg(imgSrc)" class="h-20 w-full rounded object-contain bg-gray-50 dark:bg-gray-800" alt="Product photo">
                                     
                                     <!-- Primary Cover Badge -->
                                     <span
@@ -330,6 +339,15 @@
 
                         <button
                             type="button"
+                            @click="deleteProduct"
+                            :disabled="isLoading"
+                            class="px-4 py-2 text-sm font-bold rounded border border-red-300 text-red-600 hover:bg-red-50 transition-all disabled:opacity-60"
+                        >
+                            Delete Product
+                        </button>
+
+                        <button
+                            type="button"
                             @click="save"
                             :disabled="isLoading || isUploading"
                             class="primary-button bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 text-sm rounded shadow transition-all flex items-center gap-2 disabled:opacity-60"
@@ -376,6 +394,35 @@
                 },
 
                 methods: {
+                    resolveImg(imgSrc) {
+                        if (!imgSrc) return '';
+                        if (imgSrc.startsWith('http://') || imgSrc.startsWith('https://')) return imgSrc;
+                        if (imgSrc.startsWith('assets/products/syd_')) {
+                            return '/storage/products/' + imgSrc.replace('assets/products/', '');
+                        }
+                        if (imgSrc.startsWith('assets/')) {
+                            const host = window.location.hostname;
+                            if (host.endsWith('onrender.com')) {
+                                return 'https://sydspices.com/' + imgSrc;
+                            }
+                            return '/' + imgSrc;
+                        }
+                        return imgSrc.startsWith('/') ? imgSrc : '/' + imgSrc;
+                    },
+
+                    deleteProduct() {
+                        if (!confirm('Are you sure you want to delete this product?')) return;
+                        this.isLoading = true;
+                        this.$axios.delete("{{ route('admin.catalog.products.delete', $product->id) }}")
+                            .then(() => {
+                                window.location.href = "{{ route('admin.catalog.products.index') }}";
+                            })
+                            .catch(err => {
+                                this.isLoading = false;
+                                alert(err?.response?.data?.message || 'Failed to delete product.');
+                            });
+                    },
+
                     addWeightOption() {
                         const known = ['100g', '250g', '500g', '1kg', '50g', '200g', '1.5kg'];
                         const used = this.form.weightOptions.map(w => w.weight);

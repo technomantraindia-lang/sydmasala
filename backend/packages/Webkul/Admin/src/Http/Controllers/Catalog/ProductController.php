@@ -732,16 +732,49 @@ class ProductController extends Controller
     }
 
     /**
+     * Safely delete product and all related index/attribute rows without FK failures.
+     */
+    protected function safeDeleteProduct(int $id): void
+    {
+        Event::dispatch('catalog.product.delete.before', $id);
+
+        try {
+            $this->productRepository->delete($id);
+        } catch (\Throwable $e) {
+            DB::beginTransaction();
+            try {
+                try { DB::table('order_items')->where('product_id', $id)->update(['product_id' => null]); } catch (\Throwable $t) {}
+                try { DB::table('cart_items')->where('product_id', $id)->delete(); } catch (\Throwable $t) {}
+                foreach ([
+                    'product_images',
+                    'product_videos',
+                    'product_inventories',
+                    'product_inventory_indices',
+                    'product_price_indices',
+                    'product_categories',
+                    'product_attribute_values',
+                    'product_flat',
+                ] as $tbl) {
+                    try { DB::table($tbl)->where('product_id', $id)->delete(); } catch (\Throwable $t) {}
+                }
+                DB::table('products')->where('id', $id)->delete();
+                DB::commit();
+            } catch (\Throwable $inner) {
+                DB::rollBack();
+                throw $inner;
+            }
+        }
+
+        Event::dispatch('catalog.product.delete.after', $id);
+    }
+
+    /**
      * Remove the specified resource from storage.
      */
     public function destroy(int $id): JsonResponse
     {
         try {
-            Event::dispatch('catalog.product.delete.before', $id);
-
-            $this->productRepository->delete($id);
-
-            Event::dispatch('catalog.product.delete.after', $id);
+            $this->safeDeleteProduct($id);
 
             return new JsonResponse([
                 'message' => trans('admin::app.catalog.products.delete-success'),
@@ -764,15 +797,7 @@ class ProductController extends Controller
 
         try {
             foreach ($productIds as $productId) {
-                $product = $this->productRepository->find($productId);
-
-                if (isset($product)) {
-                    Event::dispatch('catalog.product.delete.before', $productId);
-
-                    $this->productRepository->delete($productId);
-
-                    Event::dispatch('catalog.product.delete.after', $productId);
-                }
+                $this->safeDeleteProduct((int) $productId);
             }
 
             return new JsonResponse([

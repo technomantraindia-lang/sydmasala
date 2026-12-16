@@ -5,6 +5,17 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+foreach ([
+    __DIR__.'/../storage/framework/views',
+    __DIR__.'/../storage/framework/sessions',
+    __DIR__.'/../storage/framework/cache/data',
+    __DIR__.'/../storage/logs',
+] as $__dir) {
+    if (! is_dir($__dir)) {
+        @mkdir($__dir, 0775, true);
+    }
+}
+
 /*
 |--------------------------------------------------------------------------
 | Check If The Application Is Under Maintenance
