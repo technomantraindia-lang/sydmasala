@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Dynamic Shopping Bag State & LocalStorage Engine
   // --------------------------------------------------------------------------
   const CLOUD_API_URL = 'https://syd-spices-backend.onrender.com/api';
-  const HOSTINGER_API_URL = 'https://api.sydspices.com/api';
+  const HOSTINGER_API_URL = '/api';
   const LOCAL_API_URL = 'http://127.0.0.1:8000/api';
   const API_BASE_URL = localStorage.getItem('syd_api_url') || (
     (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
