@@ -227,11 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return img;
   }
 
-  let cart = JSON.parse(localStorage.getItem('syd_cart_items')) || [
-    { id: 'magic-blend-250g', name: 'Magic Blend', weight: '250g', price: 195, image: 'assets/packging/magic-blend-250g.jpeg', qty: 1 },
-    { id: 'red-chilli-250g', name: 'Premium Red Chilli Powder', weight: '250g', price: 185, image: 'assets/packging/red-chilli-250g.jpeg', qty: 1 },
-    { id: 'garam-masala-100g', name: 'Premium Garam Masala', weight: '100g', price: 210, image: 'assets/packging/garam-masala-100g.jpeg', qty: 1 }
-  ];
+  let cart = JSON.parse(localStorage.getItem('syd_cart_items')) || [];
 
   function saveCart() {
     localStorage.setItem('syd_cart_items', JSON.stringify(cart));
@@ -533,18 +529,6 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       ${activeTab === 'login' ? `
-        <!-- Quick 1-Click Demo Testing Login Box -->
-        <div class="syd-demo-login-box">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 1.2rem;">⚡</span>
-            <div>
-              <strong style="color: #2D5A27; font-size: 0.82rem; display: block;">Instant Demo Login Available</strong>
-              <span style="font-size: 0.72rem; color: #4A3E36;">Log in as test customer Aarav Patel with 1 click.</span>
-            </div>
-          </div>
-          <button type="button" class="syd-demo-btn" id="btn-demo-quick-login">⚡ 1-Click Demo Login</button>
-        </div>
-
         <form id="syd-login-form">
           <div id="login-auth-notice" class="syd-auth-notice" style="display: none;"></div>
 
@@ -1374,25 +1358,23 @@ document.addEventListener('DOMContentLoaded', () => {
         let pincodeVal = document.getElementById('checkout-pincode').value.trim();
         const paymentMethod = modalBody.querySelector('input[name="payment_method"]:checked')?.value || 'razorpay';
 
-        // Friendly defaults for fast testing
-        if (!nameVal) nameVal = 'Test Customer (Vivek)';
-        if (!emailVal) emailVal = 'test.buyer@sydspices.com';
-        if (!phoneVal) phoneVal = '+91 98765 43210';
-        if (!addressVal) addressVal = 'Gala No. 12, Spice Park Mandi Road';
-        if (!cityVal) cityVal = 'Ahmedabad, Gujarat';
-        if (!pincodeVal) pincodeVal = '384170';
+        if (!nameVal || !emailVal || !phoneVal || !addressVal || !cityVal || !pincodeVal) {
+          showToast('Please fill in all required delivery details.', 'error');
+          return;
+        }
 
         // Remember contact details for seamless next order
         localStorage.setItem('syd_customer_name', nameVal);
         localStorage.setItem('syd_customer_email', emailVal);
         localStorage.setItem('syd_customer_phone', phoneVal);
         localStorage.setItem('syd_customer_address', addressVal);
+        localStorage.setItem('syd_customer_city', cityVal);
         localStorage.setItem('syd_customer_pincode', pincodeVal);
 
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.innerHTML = `
-            <span>Recording in Bagisto Database...</span>
+            <span>Processing your order...</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite;">
               <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
               <path d="M12 2a10 10 0 0 1 10 10"></path>
