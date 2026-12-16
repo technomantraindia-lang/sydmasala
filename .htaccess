@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve Laravel public assets (Bagisto Admin CSS/JS/images/themes & product storage)
+    RewriteCond %{REQUEST_URI} ^/(build|themes|images|fonts|colors|uploads|storage)/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/backend/public/$1/$2 -f
+    RewriteRule ^(build|themes|images|fonts|colors|uploads|storage)/(.*)$ backend/public/$1/$2 [L]
+
+    # Route /admin, /api, /storage, /debug-status, /up directly to Laravel backend
+    RewriteRule ^admin(/.*)?$ backend/public/index.php [L,QSA]
+    RewriteRule ^api(/.*)?$ backend/public/index.php [L,QSA]
+    RewriteRule ^storage(/.*)?$ backend/public/index.php [L,QSA]
+    RewriteRule ^debug-status$ backend/public/index.php [L,QSA]
+    RewriteRule ^up$ backend/public/index.php [L,QSA]
+</IfModule>
